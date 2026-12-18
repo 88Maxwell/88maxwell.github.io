@@ -1,7 +1,7 @@
 // This is the "Offline copy of assets" service worker
 
 // The cache name suffix is replaced with a timestamp on every build (see vite.config.js)
-const CACHE = "pwabuilder-offline-1797593225108";
+const CACHE = "pwabuilder-offline-1797593507156";
 
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/7.3.0/workbox-sw.js");
 
