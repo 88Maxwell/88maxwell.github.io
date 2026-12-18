@@ -182,6 +182,15 @@
         color: #555;
     }
 
+    .creds__icon {
+        display: none;
+    }
+
+    .creds__item {
+        grid-template-columns: 1fr auto;
+        padding: 3pt 0;
+    }
+
     .contacts {
         padding-top: 8pt;
         min-height: 0;

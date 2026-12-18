@@ -2,20 +2,47 @@
 @use "../mixins" as *;
 
 .creds {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
+    max-width: 880px;
+    border-top: 1px solid $glass-border;
 
     &__item {
-        padding: 24px;
-        border-radius: $radius;
-        @include glass;
-        transition: border-color 0.25s, background-color 0.25s, translate 0.25s ease-out;
+        display: grid;
+        grid-template-columns: 48px 1fr auto;
+        align-items: center;
+        gap: 20px;
+        padding: 18px 12px;
+        border-bottom: 1px solid $glass-border;
+        transition: background-color 0.25s;
 
         &:hover {
-            translate: 0 -4px;
-            background: $glass-hover;
-            border-color: rgba($glow, 0.4);
+            background: $glass;
+        }
+    }
+
+    &__icon {
+        width: 48px;
+        height: 48px;
+        padding: 10px;
+        box-sizing: border-box;
+        border-radius: 12px;
+        background: #fff;
+        object-fit: contain;
+
+        &--ai {
+            display: grid;
+            place-items: center;
+            padding: 0;
+            background: rgba($glow, 0.12);
+            color: $glow;
+
+            svg {
+                width: 24px;
+                height: 24px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+            }
         }
     }
 
@@ -25,9 +52,33 @@
     }
 
     &__from {
-        margin-top: 6px;
+        margin-top: 4px;
         font-size: 0.88rem;
         color: $muted;
+    }
+
+    &__year {
+        font-size: 0.88rem;
+        color: $muted;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 560px) {
+        &__item {
+            grid-template-columns: 40px 1fr;
+            gap: 4px 16px;
+        }
+
+        &__icon {
+            width: 40px;
+            height: 40px;
+            padding: 8px;
+        }
+
+        &__year {
+            grid-column: 2;
+        }
     }
 
     @include scroll-driven {
